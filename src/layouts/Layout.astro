@@ -53,13 +53,13 @@ const ogImage = new URL(image, site).href;
     <div class="relative mx-auto flex max-w-[1160px] items-center gap-3 px-4 py-3 md:px-5">
 
       <!-- লোগো -->
-      <a href="/" class="flex shrink-0 items-center gap-3" aria-label="ভূমিসেবা.বাংলা — হোম">
+      <a href="/" class="flex shrink-0 items-center gap-2 min-[360px]:gap-3" aria-label="ভূমিসেবা.বাংলা — হোম">
         <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true">
           <rect width="44" height="44" rx="10" fill="#E0A526" />
           <path d="M8 32 L22 12 L36 32 Z" fill="#006A4E" />
           <path d="M8 36 H36" stroke="#006A4E" stroke-width="3" />
         </svg>
-        <span class="text-[20px] font-bold md:text-[22px]">ভূমিসেবা.বাংলা</span>
+        <span class="text-[17px] font-bold min-[360px]:text-[20px] md:text-[22px]">ভূমিসেবা.বাংলা</span>
       </a>
 
       <!-- ডেস্কটপ নেভ (lg থেকে) -->
@@ -83,13 +83,13 @@ const ogImage = new URL(image, site).href;
 
       <!-- লগইন (details এ relative যোগ করা হয়েছে) -->
       <details class="group relative ml-auto lg:ml-0">
-        <summary class="flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] bg-gold px-4 text-base font-bold text-deep transition-colors hover:bg-gold/90 focus-visible:!outline-deep">
+        <summary class="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[10px] bg-gold px-3 text-[15px] font-bold text-deep transition-colors hover:bg-gold/90 focus-visible:!outline-deep min-[360px]:gap-2 min-[360px]:px-4 min-[360px]:text-base">
           লগইন
           <svg class="transition-transform duration-200 group-open:rotate-180" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
             <path d="M2 5 L7 10 L12 5" fill="none" stroke="#0B3D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </summary>
-        <div class="absolute right-0 top-full z-30 mt-2 flex w-[240px] flex-col gap-3 rounded-xl bg-white p-3.5 shadow-lg ring-1 ring-line">
+        <div class="absolute right-0 top-full z-30 mt-2 flex w-[240px] max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-xl bg-white p-3.5 shadow-lg ring-1 ring-line">
           <span aria-disabled="true" title="শীঘ্রই আসছে"
                 class="flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-line bg-paper text-[15px] font-semibold text-muted">
             এলএসএফসি লগইন <span class="rounded bg-gold/20 px-1.5 py-0.5 text-[11px] text-deep">শীঘ্রই</span>
@@ -101,8 +101,9 @@ const ogImage = new URL(image, site).href;
         </div>
       </details>
 
-      <!-- মোবাইল মেনু (lg-এর নিচে) -->
-      <details class="group relative lg:hidden" data-mobile-menu>
+      <!-- মোবাইল মেনু (lg-এর নিচে)
+           এখানে relative নেই: তাই নিচের তালিকা হেডারের পুরো প্রস্থ ধরে খোলে -->
+      <details class="group lg:hidden" data-mobile-menu>
         <summary aria-label="মেনু" class="flex h-11 w-12 cursor-pointer items-center justify-center rounded-[10px] border-2 border-white">
           <svg class="group-open:hidden" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true">
             <path d="M2 3H24M2 10H24M2 17H24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
@@ -111,7 +112,7 @@ const ogImage = new URL(image, site).href;
             <path d="M4 4 L16 16 M16 4 L4 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </summary>
-        <div class="absolute left-0 right-0 top-full z-40 mt-2 max-h-[70vh] overflow-y-auto rounded-xl bg-white p-2 text-[16px] font-semibold text-deep shadow-lg ring-1 ring-line">
+        <div class="absolute left-0 right-0 top-full z-40 mx-3 mt-2 max-h-[70vh] overflow-y-auto rounded-xl bg-white p-2 text-[16px] font-semibold text-deep shadow-lg ring-1 ring-line">
           {menu.map((m) => (
             <a href={m.href}
                aria-current={path === m.href ? 'page' : undefined}

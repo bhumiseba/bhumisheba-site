@@ -54,8 +54,9 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
+      {/* calc-root: রঙের মানগুলো এই কোণাতেও পৌঁছাতে (কোণাটি কনভার্টার-মোড়কের বাইরে বসে) */}
       <div
-        className="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 max-w-sm"
+        className="calc-root fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-[9999] flex flex-col gap-2 sm:max-w-sm"
         role="region"
         aria-label="নোটিফিকেশন"
       >

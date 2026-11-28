@@ -62,8 +62,9 @@ export const HisyaConverter: React.FC<Props> = ({
 }) => {
   const { showToast } = useToast();
 
-  // ---------- অপশন বাছাই: ১ = আনা-গণ্ডা থেকে হিস্যা, ২ = জমির পরিমাণ থেকে হিস্যা ----------
-  const [mode, setMode] = useState<ConverterMode>(initialMode);
+  // ---------- অপশন: ANA = আনা-গণ্ডা থেকে হিস্যা, AREA = জমির পরিমাণ থেকে হিস্যা ----------
+  // পাতা (কার্ড) থেকে ঠিক হয়, পাতার ভেতরে বদলানো যায় না
+  const [mode] = useState<ConverterMode>(initialMode);
 
   // ---------- Administrative Location State (ডিফল্ট ফাঁকা) ----------
   const [divisionId, setDivisionId] = useState('');
@@ -351,86 +352,46 @@ export const HisyaConverter: React.FC<Props> = ({
     enabled: canExport,
   });
 
-  const modeButtonClass = (active: boolean) =>
-    `px-3 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-      active
-        ? 'border-emerald-700 bg-emerald-700 text-white'
-        : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
-    }`;
-
   return (
     <div className="space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
-            হিস্যা কনভার্টার ও জমি বণ্টন
-          </h2>
-          <p className="text-xs text-stone-500 mt-0.5">
-            {mode === 'ANA'
-              ? 'আনা-গণ্ডা-কড়া হিস্যা হতে ১০০০ ভিত্তিক রূপান্তর এবং খতিয়ানের মোট জমির সুষম বণ্টন'
-              : 'মোট জমি ও প্রত্যেকের প্রাপ্য জমির পরিমাণ থেকে আনা-গণ্ডা ও আধুনিক হিস্যা'}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
-          <button
-            type="button"
-            onClick={handleCopy}
-            disabled={!canExport}
-            title={
-              canExport
-                ? 'প্রতিবেদন কপি করুন'
-                : mode === 'ANA'
-                ? 'আগে অন্তত একজন মালিকের হিস্যা দিন'
-                : 'আগে মোট জমি ও প্রত্যেকের প্রাপ্য জমি মিলিয়ে দিন'
-            }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold text-stone-700 shadow-2xs transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
-            ) : (
-              <Copy className="w-3.5 h-3.5 text-stone-500" />
-            )}
-            <span>{copied ? 'অনুলিপি হয়েছে' : 'প্রতিবেদন কপি'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsCertificateOpen(true)}
-            disabled={!canExport}
-            title={
-              canExport
-                ? 'প্রিন্ট প্রতিবেদন'
-                : mode === 'ANA'
-                ? 'আগে অন্তত একজন মালিকের হিস্যা দিন'
-                : 'আগে মোট জমি ও প্রত্যেকের প্রাপ্য জমি মিলিয়ে দিন'
-            }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-900 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            <span>প্রিন্ট প্রতিবেদন</span>
-          </button>
-        </div>
-      </div>
-
-      {/* অপশন বাছাই */}
-      <div className="flex flex-col sm:flex-row gap-2" role="group" aria-label="রূপান্তরের অপশন">
+      {/* কপি ও প্রিন্ট বোতাম */}
+      <div className="flex flex-wrap items-center justify-end gap-2 pb-4 border-b border-stone-200">
         <button
           type="button"
-          aria-pressed={mode === 'ANA'}
-          onClick={() => setMode('ANA')}
-          className={modeButtonClass(mode === 'ANA')}
+          onClick={handleCopy}
+          disabled={!canExport}
+          title={
+            canExport
+              ? 'প্রতিবেদন কপি করুন'
+              : mode === 'ANA'
+              ? 'আগে অন্তত একজন মালিকের হিস্যা দিন'
+              : 'আগে মোট জমি ও প্রত্যেকের প্রাপ্য জমি মিলিয়ে দিন'
+          }
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold text-stone-700 shadow-2xs transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          ১. আনা-গণ্ডা থেকে আধুনিক হিস্যা
+          {copied ? (
+            <Check className="w-3.5 h-3.5 text-emerald-600" />
+          ) : (
+            <Copy className="w-3.5 h-3.5 text-stone-500" />
+          )}
+          <span>{copied ? 'অনুলিপি হয়েছে' : 'প্রতিবেদন কপি'}</span>
         </button>
+
         <button
           type="button"
-          aria-pressed={mode === 'AREA'}
-          onClick={() => setMode('AREA')}
-          className={modeButtonClass(mode === 'AREA')}
+          onClick={() => setIsCertificateOpen(true)}
+          disabled={!canExport}
+          title={
+            canExport
+              ? 'প্রিন্ট প্রতিবেদন'
+              : mode === 'ANA'
+              ? 'আগে অন্তত একজন মালিকের হিস্যা দিন'
+              : 'আগে মোট জমি ও প্রত্যেকের প্রাপ্য জমি মিলিয়ে দিন'
+          }
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-900 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          ২. জমির পরিমাণ থেকে আনা-গণ্ডা ও আধুনিক হিস্যা
+          <Printer className="w-3.5 h-3.5" />
+          <span>প্রিন্ট প্রতিবেদন</span>
         </button>
       </div>
 

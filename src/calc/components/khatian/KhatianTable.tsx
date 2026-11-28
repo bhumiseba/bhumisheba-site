@@ -1,4 +1,4 @@
-// src/components/khatian/KhatianTable.tsx
+// src/calc/components/khatian/KhatianTable.tsx
 import React, { useMemo } from 'react';
 import { Rational, ZERO, gt, parseRational } from '@calculation-core';
 import { toBengaliDigits, normalizeUserInput } from '@shared';
@@ -135,9 +135,9 @@ export const KhatianTable: React.FC<KhatianTableProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* খতিয়ানে মোট জমির পরিমাণ ইনপুট */}
+          {/* খতিয়ানে মোট জমির পরিমাণ ইনপুট (ছোট পর্দায় পুরো প্রস্থ, ভেতরের জিনিস দরকারে নিচে নামে) */}
           <div
-            className={`flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border shadow-2xs ${
+            className={`flex flex-wrap items-center gap-x-1.5 gap-y-1.5 w-full sm:w-auto bg-white px-3 py-1.5 rounded-lg border shadow-2xs ${
               landInputInvalid ? 'border-rose-400' : 'border-stone-300'
             }`}
             title="যে জমি মালিকদের মধ্যে ভাগ করতে চান, তার মোট পরিমাণ লিখুন"
